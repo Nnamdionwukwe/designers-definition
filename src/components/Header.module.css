@@ -26,18 +26,14 @@
   color: #fff;
 }
 
-.logoMark {
+/* Real logo image from /public/DD.PNG */
+.logoImg {
   width: 40px;
   height: 40px;
-  display: grid;
-  place-items: center;
-  background: linear-gradient(135deg, #c6a15b, #8f6f34);
-  color: #0a0a0a;
-  font-weight: 800;
-  font-size: 0.95rem;
-  letter-spacing: 0.05em;
+  object-fit: contain;
   border-radius: 10px;
-  font-family: "Playfair Display", serif;
+  flex-shrink: 0;
+  display: block;
 }
 
 .logoText {
@@ -70,12 +66,13 @@
   color: var(--dd-gold);
 }
 
+/* WhatsApp CTA — white text on green */
 .navCta {
   display: inline-flex;
   align-items: center;
   gap: 8px;
   background: var(--dd-wa);
-  color: #0a0a0a !important;
+  color: #ffffff !important;
   padding: 12px 22px;
   border-radius: 60px;
   font-weight: 700;
@@ -89,8 +86,21 @@
 
 .navCta:hover {
   background: var(--dd-wa-dark);
+  color: #ffffff !important;
   transform: translateY(-2px);
   box-shadow: 0 12px 26px rgba(37, 211, 102, 0.4);
+}
+
+.navCta:focus-visible {
+  outline: 2px solid #ffffff;
+  outline-offset: 2px;
+}
+
+.waIcon {
+  font-size: 1.05rem;
+  line-height: 1;
+  display: inline-flex;
+  align-items: center;
 }
 
 @media (max-width: 820px) {
@@ -99,6 +109,10 @@
   }
   .logoText {
     font-size: 1rem;
+  }
+  .logoImg {
+    width: 36px;
+    height: 36px;
   }
   .navCta {
     padding: 10px 16px;
@@ -110,9 +124,41 @@
   .logoText {
     font-size: 0.9rem;
   }
-  .logoMark {
-    width: 34px;
-    height: 34px;
-    font-size: 0.8rem;
+  .logoImg {
+    width: 32px;
+    height: 32px;
+    border-radius: 8px;
   }
+  .waIcon {
+    font-size: 0.95rem;
+  }
+}
+.navCta {
+  display: inline-flex;
+  align-items: center;
+  gap: 8px;
+  background: #ffffff;
+  color: #0a0a0a !important;
+  padding: 12px 22px;
+  border-radius: 60px;
+  font-weight: 700;
+  font-size: 0.9rem;
+  box-shadow: 0 8px 20px rgba(37, 211, 102, 0.28);
+}
+
+.navCta:hover {
+  background: #f2f2f2;
+  color: #0a0a0a !important;
+  transform: translateY(-2px);
+  box-shadow: 0 12px 26px rgba(37, 211, 102, 0.4);
+}
+
+.waIconWrap {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  width: 20px;
+  height: 20px;
+  background: transparent;
+  border-radius: 0;
 }
