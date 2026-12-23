@@ -7,12 +7,13 @@ import {
   FaClock,
   FaGem,
   FaShoePrints,
+  FaCrown,
+  FaSocks,
 } from "react-icons/fa";
-import { GiClothes, GiBriefcase, GiSunglasses } from "react-icons/gi";
+import { GiClothes, GiBriefcase, GiSunglasses, GiHoodie } from "react-icons/gi";
 import styles from "./Hero.module.css";
 import { WA_LINK_BASE, PHONE_TEL, PHONE_DISPLAY } from "../constants";
 
-// ---- Shared animation variants ----
 const fadeUp = {
   hidden: { opacity: 0, y: 40 },
   show: (i = 0) => ({
@@ -45,32 +46,38 @@ const cardRow = {
 };
 
 const badges = [
-  { icon: <FaStar />, text: "4.9 / 5 · Trusted by 2,000+ gentlemen", delay: 0 },
-  { icon: <FaTruck />, text: "Nationwide Delivery", delay: 1 },
-  { icon: <FaClock />, text: "Open 24/7 · Call or WhatsApp anytime", delay: 2 },
-  { icon: <FaGem />, text: "100% Authentic Luxury", delay: 3 },
+  { icon: <FaStar />, text: "4.9 / 5 · Trusted by 2,000+ gentlemen" },
+  { icon: <FaTruck />, text: "Nationwide Delivery" },
+  { icon: <FaClock />, text: "Open 24/7 · Call or WhatsApp anytime" },
+  { icon: <FaGem />, text: "100% Authentic Luxury" },
+  { icon: <FaCrown />, text: "Corporate · Sport · Celebrity Wears" },
 ];
 
 const cardItems = [
   {
     icon: <FaShoePrints />,
     title: "Italian Leather Shoes",
-    desc: "Oxfords · Loafers · Boots",
+    desc: "Oxfords · Loafers · Boots · All sizes",
   },
   {
     icon: <GiClothes />,
-    title: "Tailored Shirts & Polos",
-    desc: "Sizes S – 5XL available",
+    title: "Shirts, Polos & Suits",
+    desc: "Corporate, sport & celebrity wears",
+  },
+  {
+    icon: <FaCrown />,
+    title: "Gold & Silver Necklaces",
+    desc: "Original luxury jewelry & pendants",
   },
   {
     icon: <GiBriefcase />,
-    title: "Designer Bags & Belts",
-    desc: "Authentic luxury brands",
+    title: "Bags, Belts & Sunglasses",
+    desc: "Designer bags, belts & eyewear",
   },
   {
-    icon: <GiSunglasses />,
-    title: "Eyewear & Caps",
-    desc: "Statement pieces for every look",
+    icon: <GiHoodie />,
+    title: "Hoodies, Shorts & Socks",
+    desc: "Premium comfort wear & underwear",
   },
 ];
 
@@ -115,8 +122,9 @@ export default function Hero() {
             animate="show"
             custom={2}
           >
-            Premium shoes, tailored outfits, trousers, bags, glasses, belts,
-            caps, polos, boxers, singlets & socks —{" "}
+            Premium shoes, suits, corporate & sport wears, celebrity outfits,
+            trousers, hoodies, shorts, socks, glasses, bags, belts, caps, polos,
+            boxers, singlets, and original gold & silver necklaces —{" "}
             <strong>everything a modern man needs</strong>, in every size and
             type. Curated in the heart of Abuja.
           </motion.p>
@@ -160,7 +168,7 @@ export default function Hero() {
                 variants={fadeUp}
                 initial="hidden"
                 animate="show"
-                custom={4 + b.delay * 0.4}
+                custom={4 + i}
               >
                 <span className={styles.badgeIcon} aria-hidden="true">
                   {b.icon}
@@ -181,14 +189,8 @@ export default function Hero() {
         >
           <motion.div
             className={styles.card}
-            animate={{
-              y: [0, -10, 0],
-            }}
-            transition={{
-              duration: 6,
-              repeat: Infinity,
-              ease: "easeInOut",
-            }}
+            animate={{ y: [0, -10, 0] }}
+            transition={{ duration: 6, repeat: Infinity, ease: "easeInOut" }}
           >
             {cardItems.map((item, i) => (
               <motion.div
