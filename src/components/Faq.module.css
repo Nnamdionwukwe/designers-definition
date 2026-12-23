@@ -1,16 +1,41 @@
 .section {
   padding: 96px 0;
   background: #fff;
+  position: relative;
+  overflow: hidden;
 }
+
+/* Subtle gold ambient glow behind the list */
+.section::before {
+  content: "";
+  position: absolute;
+  top: 10%;
+  left: 50%;
+  transform: translateX(-50%);
+  width: 700px;
+  height: 700px;
+  background: radial-gradient(
+    circle,
+    rgba(198, 161, 91, 0.06) 0%,
+    transparent 65%
+  );
+  border-radius: 50%;
+  pointer-events: none;
+}
+
 .inner {
   max-width: 900px;
   margin: 0 auto;
   padding: 0 24px;
+  position: relative;
+  z-index: 2;
 }
+
 .heading {
   text-align: center;
   margin-bottom: 48px;
 }
+
 .eyebrow {
   display: inline-block;
   font-size: 0.78rem;
@@ -20,32 +45,103 @@
   font-weight: 700;
   margin-bottom: 16px;
 }
+
 .heading h2 {
   font-size: clamp(1.9rem, 4vw, 2.6rem);
   color: var(--dd-black);
 }
+
 .heading h2 em {
   font-style: italic;
   color: var(--dd-gold);
   font-weight: 500;
 }
+
+.sub {
+  margin-top: 14px;
+  color: var(--dd-grey);
+  font-size: 1rem;
+}
+
+.sub strong {
+  color: var(--dd-black);
+}
+
 .list {
   display: flex;
   flex-direction: column;
   gap: 12px;
 }
+
+/* ── Each FAQ item ── */
 .item {
   background: var(--dd-off-white);
   border-radius: 14px;
   padding: 20px 24px;
   border: 1px solid rgba(10, 10, 10, 0.06);
-  transition: border-color 0.2s ease;
+  transition:
+    border-color 0.3s ease,
+    background 0.3s ease,
+    box-shadow 0.3s ease;
+  position: relative;
+  overflow: hidden;
+  will-change: transform;
 }
-.item[open] {
-  border-color: rgba(198, 161, 91, 0.5);
+
+.item:hover {
+  border-color: rgba(198, 161, 91, 0.35);
+  box-shadow: 0 14px 30px -18px rgba(10, 10, 10, 0.22);
+}
+
+.itemOpen {
+  border-color: rgba(198, 161, 91, 0.55);
   background: #fff;
+  box-shadow: 0 20px 44px -22px rgba(198, 161, 91, 0.35);
 }
+
+/* Gold sweep on hover (classic luxury touch) */
+.item::after {
+  content: "";
+  position: absolute;
+  top: 0;
+  left: -120%;
+  width: 60%;
+  height: 100%;
+  background: linear-gradient(
+    100deg,
+    transparent 0%,
+    rgba(198, 161, 91, 0.1) 50%,
+    transparent 100%
+  );
+  transform: skewX(-20deg);
+  transition: left 0.7s cubic-bezier(0.22, 1, 0.36, 1);
+  pointer-events: none;
+}
+
+.item:hover::after {
+  left: 130%;
+}
+
+/* Left gold accent bar — animates in when item opens */
+.accentBar {
+  position: absolute;
+  left: 0;
+  top: 12px;
+  bottom: 12px;
+  width: 3px;
+  border-radius: 3px;
+  background: linear-gradient(180deg, var(--dd-gold), var(--dd-gold-light));
+  transform-origin: top;
+  z-index: 3;
+}
+
+/* ── Question button ── */
 .q {
+  width: 100%;
+  background: transparent;
+  border: none;
+  padding: 0;
+  font-family: inherit;
   font-weight: 600;
   font-size: 1rem;
   cursor: pointer;
@@ -55,28 +151,101 @@
   align-items: center;
   gap: 16px;
   color: var(--dd-black);
+  text-align: left;
+  position: relative;
+  z-index: 2;
 }
-.q::after {
-  content: "+";
-  font-size: 1.4rem;
-  color: var(--dd-gold);
-  font-weight: 400;
-  transition: transform 0.2s ease;
-}
-.item[open] .q::after {
-  content: "–";
-}
+
 .q::-webkit-details-marker {
   display: none;
 }
-.a {
-  padding-top: 12px;
-  color: var(--dd-grey);
-  line-height: 1.6;
-  font-size: 0.95rem;
+
+.qText {
+  display: flex;
+  align-items: center;
+  gap: 14px;
+  flex: 1;
 }
+
+/* Subtle numbered index — classic editorial feel */
+.qNumber {
+  font-family: "Playfair Display", serif;
+  font-size: 0.85rem;
+  font-weight: 600;
+  color: var(--dd-gold);
+  letter-spacing: 0.04em;
+  min-width: 26px;
+  opacity: 0.85;
+}
+
+/* ── Icon (plus → becomes × via rotation) ── */
+.iconWrap {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  width: 36px;
+  height: 36px;
+  border-radius: 50%;
+  background: rgba(198, 161, 91, 0.08);
+  color: var(--dd-gold);
+  flex-shrink: 0;
+  transition: background 0.3s ease;
+}
+
+.icon {
+  width: 14px;
+  height: 14px;
+}
+
+/* ── Answer ── */
+.a {
+  padding-top: 14px;
+  padding-left: 40px;
+  color: var(--dd-grey);
+  line-height: 1.65;
+  font-size: 0.95rem;
+  position: relative;
+  z-index: 2;
+}
+
+.a p {
+  margin: 0;
+}
+
+/* ── Responsive ── */
 @media (max-width: 640px) {
   .section {
     padding: 64px 0;
+  }
+  .item {
+    padding: 18px 18px;
+  }
+  .q {
+    font-size: 0.95rem;
+    gap: 12px;
+  }
+  .iconWrap {
+    width: 32px;
+    height: 32px;
+  }
+  .a {
+    padding-left: 0;
+    padding-top: 12px;
+  }
+  .qText {
+    gap: 10px;
+  }
+  .qNumber {
+    font-size: 0.78rem;
+    min-width: 22px;
+  }
+}
+
+/* Respect users who prefer reduced motion */
+@media (prefers-reduced-motion: reduce) {
+  .item,
+  .item::after,
+  .iconWrap {
+    transition: none !important;
   }
 }
