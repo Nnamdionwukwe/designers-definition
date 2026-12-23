@@ -45,8 +45,11 @@ const cardRow = {
   }),
 };
 
+import { FaRulerCombined } from "react-icons/fa";
+
 const badges = [
   { icon: <FaStar />, text: "4.9 / 5 · Trusted by 2,000+ gentlemen" },
+  { icon: <FaRulerCombined />, text: "All Sizes & Types" },
   { icon: <FaTruck />, text: "Nationwide Delivery" },
   { icon: <FaClock />, text: "Open 24/7 · Call or WhatsApp anytime" },
   { icon: <FaGem />, text: "100% Authentic Luxury" },
