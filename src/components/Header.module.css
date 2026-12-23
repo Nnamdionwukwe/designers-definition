@@ -7,6 +7,17 @@
   -webkit-backdrop-filter: blur(12px);
   border-bottom: 1px solid rgba(198, 161, 91, 0.15);
   padding: 14px 0;
+  animation: shadowPulse 4s ease-in-out infinite;
+}
+
+@keyframes shadowPulse {
+  0%,
+  100% {
+    box-shadow: 0 2px 20px rgba(0, 0, 0, 0.4);
+  }
+  50% {
+    box-shadow: 0 4px 28px rgba(198, 161, 91, 0.12);
+  }
 }
 
 .inner {
@@ -36,13 +47,20 @@
   display: block;
   background: #1a1a1a;
   border: 1px solid rgba(198, 161, 91, 0.35);
+  transition:
+    border-color 0.3s ease,
+    box-shadow 0.3s ease;
+}
+
+.logo:hover .logoImg {
+  border-color: rgba(198, 161, 91, 0.9);
+  box-shadow: 0 0 18px rgba(198, 161, 91, 0.35);
 }
 
 .logoText {
   font-family: "Playfair Display", serif;
   font-size: 13px;
   font-weight: 600;
-  /* letter-spacing: 0.01em; */
   line-height: 1.1;
 }
 
@@ -84,6 +102,7 @@
     transform 0.2s ease,
     box-shadow 0.2s ease,
     background 0.2s ease;
+  will-change: transform;
 }
 
 .navCta:hover {
@@ -158,5 +177,15 @@
   .waIcon {
     width: 14px;
     height: 14px;
+  }
+}
+
+/* Respect users who prefer reduced motion */
+@media (prefers-reduced-motion: reduce) {
+  .header {
+    animation: none;
+  }
+  .logoImg {
+    transition: none !important;
   }
 }
