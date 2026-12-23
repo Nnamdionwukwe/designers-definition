@@ -27,20 +27,23 @@
   display: flex;
   align-items: center;
   justify-content: space-between;
-  gap: 16px;
+  gap: 12px;
+  flex-wrap: nowrap;
 }
 
 .logo {
   display: flex;
   align-items: center;
-  gap: 12px;
+  gap: 10px;
   color: #fff;
+  min-width: 0;
+  flex-shrink: 1;
 }
 
 /* Real logo image from /public/DD.PNG — larger + fully round */
 .logoImg {
-  width: 56px;
-  height: 56px;
+  width: clamp(34px, 8vw, 56px);
+  height: clamp(34px, 8vw, 56px);
   object-fit: cover;
   border-radius: 50%;
   flex-shrink: 0;
@@ -57,11 +60,16 @@
   box-shadow: 0 0 18px rgba(198, 161, 91, 0.35);
 }
 
+/* Fluid font size + never wraps */
 .logoText {
   font-family: "Playfair Display", serif;
-  font-size: 11px;
+  font-size: clamp(0.62rem, 2.5vw, 1rem);
   font-weight: 600;
   line-height: 1.1;
+  white-space: nowrap;
+  overflow: hidden;
+  text-overflow: ellipsis;
+  min-width: 0;
 }
 
 .logoText em {
@@ -73,6 +81,7 @@
   display: flex;
   align-items: center;
   gap: 28px;
+  flex-shrink: 0;
 }
 
 .nav a {
@@ -80,6 +89,7 @@
   font-size: 0.95rem;
   font-weight: 500;
   transition: color 0.2s ease;
+  white-space: nowrap;
 }
 
 .nav a:hover {
@@ -93,16 +103,18 @@
   gap: 8px;
   background: #ffffff;
   color: #0a0a0a !important;
-  padding: 12px 22px;
+  padding: clamp(8px, 1.6vw, 12px) clamp(12px, 3vw, 22px);
   border-radius: 60px;
   font-weight: 700;
-  font-size: 0.9rem;
+  font-size: clamp(0.62rem, 2.2vw, 0.9rem);
   box-shadow: 0 8px 20px rgba(37, 211, 102, 0.28);
   transition:
     transform 0.2s ease,
     box-shadow 0.2s ease,
     background 0.2s ease;
   will-change: transform;
+  white-space: nowrap;
+  flex-shrink: 0;
 }
 
 .navCta:hover {
@@ -121,72 +133,46 @@
   display: inline-flex;
   align-items: center;
   justify-content: center;
-  width: 20px;
-  height: 20px;
+  width: clamp(14px, 4vw, 20px);
+  height: clamp(14px, 4vw, 20px);
   flex-shrink: 0;
 }
 
 .waIcon {
   display: block;
-  width: 18px;
-  height: 18px;
+  width: 100%;
+  height: 100%;
 }
 
+/* Tablet / medium screens — hide nav links */
 @media (max-width: 820px) {
   .nav a:not(.navCta) {
     display: none;
   }
-  .logoText {
-    font-size: 0.85rem;
+  .nav {
+    gap: 12px;
   }
-  .logoImg {
-    width: 48px;
-    height: 48px;
+}
+
+/* Small phones — tighten padding a bit */
+@media (max-width: 480px) {
+  .inner {
+    padding: 0 16px;
+    gap: 8px;
   }
-  .navCta {
-    padding: 10px 16px;
-    font-size: 0.75rem;
+  .logo {
+    gap: 8px;
+  }
+}
+
+/* Very small phones — extra tight */
+@media (max-width: 360px) {
+  .inner {
+    padding: 0 12px;
     gap: 6px;
   }
-  .waIconWrap {
-    width: 18px;
-    height: 18px;
-  }
-  .waIcon {
-    width: 16px;
-    height: 16px;
-  }
-}
-
-@media (max-width: 420px) {
-  .logoText {
-    font-size: 0.72rem;
-  }
-  .logoImg {
-    width: 42px;
-    height: 42px;
-  }
-  .navCta {
-    padding: 9px 14px;
-    font-size: 0.68rem;
-  }
-  .waIconWrap {
-    width: 16px;
-    height: 16px;
-  }
-  .waIcon {
-    width: 14px;
-    height: 14px;
-  }
-}
-
-@media (max-width: 340px) {
-  .logoText {
-    font-size: 0.62rem;
-  }
-  .navCta {
-    padding: 8px 12px;
-    font-size: 0.6rem;
+  .logo {
+    gap: 6px;
   }
 }
 
