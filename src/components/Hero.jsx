@@ -42,6 +42,11 @@ export default function Hero() {
               <span aria-hidden="true">🚚</span> Nationwide Delivery
             </div>
             <div>
+              <span aria-hidden="true">🕒</span> Open 24/7 · Call or WhatsApp
+              anytime
+            </div>
+
+            <div>
               <span aria-hidden="true">💎</span> 100% Authentic Luxury
             </div>
           </div>
