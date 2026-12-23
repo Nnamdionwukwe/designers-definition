@@ -16,7 +16,7 @@ export default function App() {
   const [isLoading, setIsLoading] = useState(true);
 
   useEffect(() => {
-    // Show loader for ~1.8s, then fade out
+    // Loader duration — adjust as you like
     const timer = setTimeout(() => setIsLoading(false), 1800);
     return () => clearTimeout(timer);
   }, []);
@@ -32,21 +32,25 @@ export default function App() {
   return (
     <>
       <AnimatePresence mode="wait">
-        {isLoading && <Loading key="loader" />}
+        {isLoading ? (
+          <Loading key="loader" />
+        ) : (
+          <div key="page">
+            <Header />
+            <main>
+              <Hero />
+              <TrustBar />
+              <Categories />
+              <WhyUs />
+              <Testimonials />
+              <Faq />
+              <VisitUs />
+            </main>
+            <Footer />
+            <StickyCTA />
+          </div>
+        )}
       </AnimatePresence>
-
-      <Header />
-      <main>
-        <Hero />
-        <TrustBar />
-        <Categories />
-        <WhyUs />
-        <Testimonials />
-        <Faq />
-        <VisitUs />
-      </main>
-      <Footer />
-      <StickyCTA />
     </>
   );
 }
