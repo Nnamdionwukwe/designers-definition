@@ -1,0 +1,75 @@
+.hero {
+  background: linear-gradient(135deg, #0f172a 0%, #1e3a5f 100%);
+  color: white;
+  padding: 3rem 0;
+}
+
+.hero h1 {
+  color: white;
+  font-size: 2rem;
+  margin-bottom: 0.6rem;
+}
+
+.hero p {
+  opacity: 0.9;
+  max-width: 560px;
+}
+
+.grid {
+  display: grid;
+  grid-template-columns: 1fr 1.1fr;
+  gap: 3rem;
+  align-items: start;
+}
+
+.benefits h2 {
+  margin-bottom: 1.25rem;
+}
+
+.benefits ul {
+  margin-bottom: 2rem;
+}
+
+.benefits li {
+  position: relative;
+  padding-left: 1.5rem;
+  margin-bottom: 0.7rem;
+  color: var(--gray-700);
+}
+
+.benefits li::before {
+  content: "✓";
+  position: absolute;
+  left: 0;
+  color: var(--secondary);
+  font-weight: 700;
+}
+
+.contactNote {
+  background: var(--gray-100);
+  padding: 1.25rem;
+  border-radius: 12px;
+}
+
+.contactNote p {
+  margin-bottom: 0.75rem;
+  font-weight: 500;
+}
+
+.form {
+  background: white;
+  border: 1px solid var(--gray-300);
+  border-radius: var(--radius);
+  padding: 1.75rem;
+  box-shadow: var(--shadow);
+}
+
+.form h3 {
+  margin-bottom: 1.25rem;
+}
+
+@media (max-width: 800px) {
+  .grid {
+    grid-template-columns: 1fr;
+  }
+}

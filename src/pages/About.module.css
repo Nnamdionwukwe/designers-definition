@@ -1,0 +1,25 @@
+.hero {
+  background: linear-gradient(135deg, #eff6ff, #ecfdf5);
+  padding: 3rem 0;
+}
+
+.hero h1 {
+  font-size: 2rem;
+  margin-bottom: 0.6rem;
+}
+
+.hero p {
+  color: var(--gray-700);
+  max-width: 560px;
+  font-size: 1.1rem;
+}
+
+.content {
+  max-width: 680px;
+}
+
+.content p {
+  margin-bottom: 1.25rem;
+  color: var(--gray-700);
+  font-size: 1.05rem;
+}

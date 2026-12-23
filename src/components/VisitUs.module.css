@@ -1,0 +1,218 @@
+.section {
+  padding: 96px 0;
+  background: linear-gradient(180deg, #f7f5f0 0%, #efece4 100%);
+}
+
+.inner {
+  max-width: 1280px;
+  margin: 0 auto;
+  padding: 0 24px;
+}
+
+.heading {
+  text-align: center;
+  max-width: 720px;
+  margin: 0 auto 60px;
+}
+
+.eyebrow {
+  display: inline-block;
+  font-size: 0.78rem;
+  text-transform: uppercase;
+  letter-spacing: 0.18em;
+  color: var(--dd-gold);
+  font-weight: 700;
+  margin-bottom: 16px;
+}
+
+.heading h2 {
+  font-size: clamp(2rem, 4vw, 2.8rem);
+  margin-bottom: 18px;
+  color: var(--dd-black);
+}
+
+.heading h2 em {
+  font-style: italic;
+  color: var(--dd-gold);
+  font-weight: 500;
+}
+
+.heading p {
+  color: var(--dd-grey);
+  font-size: 1.08rem;
+}
+
+.grid {
+  display: grid;
+  grid-template-columns: 1.1fr 0.9fr;
+  gap: 30px;
+  align-items: stretch;
+}
+
+.infoCard,
+.ctaCard {
+  background: #fff;
+  border-radius: 24px;
+  padding: 40px 34px;
+  border: 1px solid rgba(10, 10, 10, 0.06);
+  box-shadow: 0 20px 40px -30px rgba(10, 10, 10, 0.25);
+}
+
+.infoRow {
+  display: flex;
+  gap: 18px;
+  padding: 20px 0;
+  border-bottom: 1px solid rgba(10, 10, 10, 0.07);
+}
+
+.infoRow:last-child {
+  border-bottom: none;
+  padding-bottom: 0;
+}
+
+.infoRow:first-child {
+  padding-top: 0;
+}
+
+.infoIcon {
+  flex-shrink: 0;
+  width: 46px;
+  height: 46px;
+  border-radius: 14px;
+  background: rgba(198, 161, 91, 0.12);
+  display: grid;
+  place-items: center;
+  font-size: 1.25rem;
+}
+
+.infoRow h4 {
+  font-size: 0.82rem;
+  text-transform: uppercase;
+  letter-spacing: 0.1em;
+  color: var(--dd-gold);
+  font-weight: 700;
+  margin-bottom: 6px;
+  font-family: "Inter", sans-serif;
+}
+
+.infoRow p {
+  font-size: 1rem;
+  color: #2a2a2a;
+  line-height: 1.5;
+}
+
+.link {
+  font-size: 1rem;
+  color: #2a2a2a;
+  font-weight: 600;
+  transition: color 0.2s ease;
+  word-break: break-word;
+}
+
+.link:hover {
+  color: var(--dd-gold);
+}
+
+/* CTA card */
+.ctaCard {
+  background: linear-gradient(155deg, #0a0a0a 0%, #1a1a1a 100%);
+  color: #fff;
+  border-color: rgba(198, 161, 91, 0.25);
+  display: flex;
+  flex-direction: column;
+  justify-content: center;
+}
+
+.ctaCard h3 {
+  font-size: 1.7rem;
+  margin-bottom: 14px;
+  color: #fff;
+}
+
+.ctaCard p {
+  color: rgba(255, 255, 255, 0.7);
+  margin-bottom: 28px;
+  line-height: 1.6;
+  font-size: 0.98rem;
+}
+
+.ctaPrimary,
+.ctaSecondary,
+.ctaMap {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  gap: 10px;
+  padding: 17px 26px;
+  border-radius: 60px;
+  font-weight: 700;
+  font-size: 1rem;
+  margin-bottom: 12px;
+  transition:
+    transform 0.2s ease,
+    background 0.2s ease,
+    box-shadow 0.2s ease,
+    border-color 0.2s ease;
+  text-align: center;
+}
+
+.ctaPrimary {
+  background: var(--dd-wa);
+  color: #0a0a0a;
+  box-shadow: 0 10px 26px rgba(37, 211, 102, 0.35);
+}
+
+.ctaPrimary:hover {
+  background: var(--dd-wa-dark);
+  transform: translateY(-2px);
+  box-shadow: 0 14px 32px rgba(37, 211, 102, 0.45);
+}
+
+.ctaSecondary {
+  background: transparent;
+  color: #fff;
+  border: 1.5px solid rgba(255, 255, 255, 0.25);
+}
+
+.ctaSecondary:hover {
+  border-color: var(--dd-gold);
+  color: var(--dd-gold);
+  background: rgba(198, 161, 91, 0.06);
+}
+
+.ctaMap {
+  background: transparent;
+  color: var(--dd-gold);
+  border: 1.5px solid rgba(198, 161, 91, 0.4);
+  margin-bottom: 0;
+}
+
+.ctaMap:hover {
+  background: rgba(198, 161, 91, 0.1);
+  border-color: var(--dd-gold);
+}
+
+@media (max-width: 900px) {
+  .grid {
+    grid-template-columns: 1fr;
+  }
+}
+
+@media (max-width: 640px) {
+  .section {
+    padding: 64px 0;
+  }
+  .infoCard,
+  .ctaCard {
+    padding: 28px 22px;
+  }
+  .ctaCard h3 {
+    font-size: 1.4rem;
+  }
+  .ctaPrimary,
+  .ctaSecondary,
+  .ctaMap {
+    padding: 15px 18px;
+    font-size: 0.92rem;
+  }
+}

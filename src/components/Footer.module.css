@@ -1,0 +1,169 @@
+.footer {
+  background: #0a0a0a;
+  color: #fff;
+  padding: 72px 0 32px;
+  border-top: 1px solid rgba(198, 161, 91, 0.2);
+}
+
+.inner {
+  max-width: 1280px;
+  margin: 0 auto;
+  padding: 0 24px;
+}
+
+.top {
+  display: grid;
+  grid-template-columns: 1.6fr 1fr 1.2fr 1.2fr;
+  gap: 40px;
+  padding-bottom: 48px;
+  border-bottom: 1px solid rgba(255, 255, 255, 0.08);
+}
+
+.brandCol .logo {
+  display: flex;
+  align-items: center;
+  gap: 12px;
+  margin-bottom: 20px;
+}
+
+.logoMark {
+  width: 42px;
+  height: 42px;
+  display: grid;
+  place-items: center;
+  background: linear-gradient(135deg, #c6a15b, #8f6f34);
+  color: #0a0a0a;
+  font-weight: 800;
+  font-size: 0.95rem;
+  border-radius: 10px;
+  font-family: "Playfair Display", serif;
+}
+
+.logoText {
+  font-family: "Playfair Display", serif;
+  font-size: 1.2rem;
+  font-weight: 600;
+}
+
+.logoText em {
+  font-style: normal;
+  color: var(--dd-gold);
+}
+
+.brandDesc {
+  color: rgba(255, 255, 255, 0.6);
+  font-size: 0.95rem;
+  line-height: 1.6;
+  margin-bottom: 24px;
+  max-width: 320px;
+}
+
+.socials {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 10px;
+}
+
+.socialBtn {
+  display: inline-flex;
+  align-items: center;
+  gap: 8px;
+  padding: 10px 16px;
+  border-radius: 40px;
+  border: 1px solid rgba(255, 255, 255, 0.15);
+  color: rgba(255, 255, 255, 0.8);
+  font-size: 0.85rem;
+  font-weight: 500;
+  transition: all 0.2s ease;
+}
+
+.socialBtn:hover {
+  border-color: var(--dd-gold);
+  color: var(--dd-gold);
+  background: rgba(198, 161, 91, 0.08);
+  transform: translateY(-2px);
+}
+
+.col h4 {
+  font-family: "Inter", sans-serif;
+  font-size: 0.82rem;
+  text-transform: uppercase;
+  letter-spacing: 0.14em;
+  color: var(--dd-gold);
+  font-weight: 700;
+  margin-bottom: 20px;
+}
+
+.col ul {
+  list-style: none;
+  display: flex;
+  flex-direction: column;
+  gap: 12px;
+}
+
+.col ul li a {
+  color: rgba(255, 255, 255, 0.7);
+  font-size: 0.93rem;
+  transition: color 0.2s ease;
+  word-break: break-word;
+}
+
+.col ul li a:hover {
+  color: var(--dd-gold);
+}
+
+.address {
+  font-style: normal;
+  color: rgba(255, 255, 255, 0.7);
+  font-size: 0.93rem;
+  line-height: 1.6;
+  margin-bottom: 16px;
+}
+
+.hours {
+  color: rgba(255, 255, 255, 0.55);
+  font-size: 0.88rem;
+  line-height: 1.6;
+}
+
+.bottom {
+  display: flex;
+  flex-wrap: wrap;
+  justify-content: space-between;
+  gap: 12px;
+  padding-top: 28px;
+  color: rgba(255, 255, 255, 0.45);
+  font-size: 0.85rem;
+}
+
+.builtWith {
+  color: rgba(198, 161, 91, 0.7);
+  letter-spacing: 0.04em;
+}
+
+@media (max-width: 900px) {
+  .top {
+    grid-template-columns: 1fr 1fr;
+    gap: 36px;
+  }
+  .brandCol {
+    grid-column: 1 / -1;
+  }
+}
+
+@media (max-width: 560px) {
+  .footer {
+    padding: 56px 0 100px; /* extra bottom padding for sticky bar */
+  }
+  .top {
+    grid-template-columns: 1fr;
+    gap: 32px;
+  }
+  .socialBtn span {
+    display: inline;
+  }
+  .bottom {
+    flex-direction: column;
+    text-align: center;
+  }
+}

@@ -1,0 +1,14 @@
+.wrap {
+  text-align: center;
+  padding: 6rem 1rem;
+}
+
+.wrap h1 {
+  font-size: 4rem;
+  margin-bottom: 0.5rem;
+}
+
+.wrap p {
+  margin-bottom: 1.5rem;
+  color: var(--gray-500);
+}

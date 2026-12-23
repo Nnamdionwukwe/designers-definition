@@ -1,0 +1,71 @@
+*,
+*::before,
+*::after {
+  box-sizing: border-box;
+  margin: 0;
+  padding: 0;
+}
+
+:root {
+  --dd-black: #0a0a0a;
+  --dd-charcoal: #161616;
+  --dd-card: #1e1e1e;
+  --dd-gold: #c6a15b;
+  --dd-gold-light: #e0c07a;
+  --dd-off-white: #f7f5f0;
+  --dd-grey: #6b6b6b;
+  --dd-text-light: rgba(255, 255, 255, 0.75);
+  --dd-wa: #25d366;
+  --dd-wa-dark: #1ebe5a;
+}
+
+html {
+  scroll-behavior: smooth;
+  -webkit-text-size-adjust: 100%;
+}
+
+body {
+  font-family:
+    "Inter",
+    -apple-system,
+    BlinkMacSystemFont,
+    "Segoe UI",
+    sans-serif;
+  background: var(--dd-off-white);
+  color: var(--dd-black);
+  line-height: 1.5;
+  -webkit-font-smoothing: antialiased;
+  -moz-osx-font-smoothing: grayscale;
+  overflow-x: hidden;
+}
+
+h1,
+h2,
+h3,
+h4 {
+  font-family: "Playfair Display", "Inter", serif;
+  font-weight: 600;
+  letter-spacing: -0.02em;
+  line-height: 1.15;
+}
+
+a {
+  text-decoration: none;
+  color: inherit;
+}
+
+img {
+  max-width: 100%;
+  display: block;
+}
+
+button {
+  font-family: inherit;
+  cursor: pointer;
+  border: none;
+  background: none;
+}
+
+section {
+  scroll-margin-top: 80px;
+}
