@@ -105,7 +105,7 @@ export default function Hero() {
             animate="show"
             custom={0}
           >
-            Abuja · Beside Beer Ban, Wuse 2 · Luxury Menswear
+            Beside Beer Ban, Wuse 2 · Abuja · Luxury Menswear
           </motion.span>
 
           <motion.h1
