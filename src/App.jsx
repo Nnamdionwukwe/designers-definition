@@ -39,7 +39,6 @@ export default function App() {
             <Header />
             <main>
               <Hero />
-              {/* <TrustBar /> */}
               <Categories />
               <WhyUs />
               <Testimonials />
