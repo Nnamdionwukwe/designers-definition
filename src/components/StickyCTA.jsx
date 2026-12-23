@@ -4,6 +4,9 @@ import { WA_LINK_BASE, PHONE_TEL, MAP_LINK } from "../constants";
 export default function StickyCTA() {
   return (
     <div className={styles.wrapper} role="region" aria-label="Quick actions">
+      <span className={styles.openChip} aria-hidden="true">
+        🟢 Open 24/7
+      </span>
       <a
         href={WA_LINK_BASE}
         target="_blank"
