@@ -15,23 +15,25 @@
       content="QJhVAzJYrGNKeP48Di1I8F-iFc2OrlQnyhnGNE2fYEA"
     />
 
-    <!-- Google Ads tag -->
-    <script
-      async
-      src="https://www.googletagmanager.com/gtag/js?id=AW-XXXXXXXXXX"
-    ></script>
+    <!-- ═══════════════ GOOGLE TAG MANAGER ═══════════════ -->
     <script>
-      window.dataLayer = window.dataLayer || [];
-      function gtag() {
-        dataLayer.push(arguments);
-      }
-      gtag("js", new Date());
-      gtag("config", "AW-XXXXXXXXXX");
+      (function (w, d, s, l, i) {
+        w[l] = w[l] || [];
+        w[l].push({ "gtm.start": new Date().getTime(), event: "gtm.js" });
+        var f = d.getElementsByTagName(s)[0],
+          j = d.createElement(s),
+          dl = l != "dataLayer" ? "&l=" + l : "";
+        j.async = true;
+        j.src = "https://www.googletagmanager.com/gtm.js?id=" + i + dl;
+        f.parentNode.insertBefore(j, f);
+      })(window, document, "script", "dataLayer", "GTM-NLT68X32");
     </script>
+    <!-- End Google Tag Manager -->
 
+    <!-- ═══════════════ GOOGLE ADS TAG (BASE) ═══════════════ -->
     <script
       async
-      src="https://www.googletagmanager.com/gtm.js?id=GTM-NLT68X32"
+      src="https://www.googletagmanager.com/gtag/js?id=AW-18651251179"
     ></script>
     <script>
       window.dataLayer = window.dataLayer || [];
@@ -39,7 +41,9 @@
         dataLayer.push(arguments);
       }
       gtag("js", new Date());
+      gtag("config", "AW-18651251179");
     </script>
+    <!-- End Google Ads Tag -->
 
     <meta name="msvalidate.01" content="3EDB07A40BD3062B4AB7D42EA59E5931" />
 
@@ -444,6 +448,17 @@
     </script>
   </head>
   <body>
+    <!-- ═══════════════ GOOGLE TAG MANAGER (noscript) ═══════════════ -->
+    <noscript>
+      <iframe
+        src="https://www.googletagmanager.com/ns.html?id=GTM-NLT68X32"
+        height="0"
+        width="0"
+        style="display: none; visibility: hidden"
+      ></iframe>
+    </noscript>
+    <!-- End Google Tag Manager (noscript) -->
+
     <div id="root"></div>
     <script type="module" src="/src/main.jsx"></script>
   </body>
