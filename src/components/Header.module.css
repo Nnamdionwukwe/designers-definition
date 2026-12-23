@@ -137,7 +137,7 @@
     display: none;
   }
   .logoText {
-    font-size: 1rem;
+    font-size: 0.85rem;
   }
   .logoImg {
     width: 48px;
@@ -145,7 +145,7 @@
   }
   .navCta {
     padding: 10px 16px;
-    font-size: 0.82rem;
+    font-size: 0.75rem;
     gap: 6px;
   }
   .waIconWrap {
@@ -160,7 +160,7 @@
 
 @media (max-width: 420px) {
   .logoText {
-    font-size: 0.9rem;
+    font-size: 0.72rem;
   }
   .logoImg {
     width: 42px;
@@ -168,7 +168,7 @@
   }
   .navCta {
     padding: 9px 14px;
-    font-size: 0.78rem;
+    font-size: 0.68rem;
   }
   .waIconWrap {
     width: 16px;
@@ -177,6 +177,16 @@
   .waIcon {
     width: 14px;
     height: 14px;
+  }
+}
+
+@media (max-width: 340px) {
+  .logoText {
+    font-size: 0.62rem;
+  }
+  .navCta {
+    padding: 8px 12px;
+    font-size: 0.6rem;
   }
 }
 
