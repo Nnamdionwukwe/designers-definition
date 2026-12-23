@@ -8,6 +8,7 @@ import {
   FaWhatsapp,
   FaDirections,
   FaArrowRight,
+  FaExternalLinkAlt,
 } from "react-icons/fa";
 import styles from "./VisitUs.module.css";
 import {
@@ -20,7 +21,6 @@ import {
   HOURS_DISPLAY,
 } from "../constants";
 
-// ── 3D tilt helper ──
 function TiltCard({ children, className }) {
   const ref = useRef(null);
   const x = useMotionValue(0);
@@ -108,7 +108,6 @@ export default function VisitUs() {
       itemScope
       itemType="https://schema.org/ClothingStore"
     >
-      {/* Ambient animated gold orbs */}
       <div className={styles.orb1} aria-hidden="true" />
       <div className={styles.orb2} aria-hidden="true" />
 
@@ -141,6 +140,7 @@ export default function VisitUs() {
           {/* ── INFO CARD ── */}
           <motion.div variants={cardVariants}>
             <TiltCard className={styles.infoCard}>
+              {/* ADDRESS — now clickable, opens Google Maps storefront */}
               <motion.div
                 className={styles.infoRow}
                 variants={rowVariants}
@@ -151,7 +151,20 @@ export default function VisitUs() {
                 </div>
                 <div>
                   <h4>Store Address</h4>
-                  <p itemProp="address">{ADDRESS}</p>
+                  <a
+                    href={MAP_LINK}
+                    target="_blank"
+                    rel="noopener noreferrer"
+                    className={styles.addressLink}
+                    itemProp="address"
+                    aria-label="Open Designers Definition location in Google Maps"
+                  >
+                    {ADDRESS}
+                    <FaExternalLinkAlt
+                      className={styles.externalIcon}
+                      aria-hidden="true"
+                    />
+                  </a>
                 </div>
               </motion.div>
 
@@ -215,6 +228,7 @@ export default function VisitUs() {
                 </div>
               </motion.div>
 
+              {/* MAP PREVIEW with "Open in Maps" overlay */}
               <motion.div
                 className={styles.mapWrap}
                 initial={{ opacity: 0, y: 20 }}
@@ -222,16 +236,33 @@ export default function VisitUs() {
                 viewport={{ once: true }}
                 transition={{ delay: 0.4, duration: 0.6 }}
               >
-                <iframe
-                  title="Designers Definition location on Google Maps"
-                  src="https://www.google.com/maps/embed?pb=!1m18!1m12!1m3!1d3939.9!2d7.4765!3d9.0765!2m3!1f0!2f0!3f0!3m2!1i1024!2i768!4f13.1!3m3!1m2!1s0x0%3A0x0!2z70+Aminu+Kano+Crescent+Wuse+Abuja!5e0!3m2!1sen!2sng!4v1700000000000"
-                  width="100%"
-                  height="260"
-                  style={{ border: 0, borderRadius: "16px" }}
-                  loading="lazy"
-                  referrerPolicy="no-referrer-when-downgrade"
-                  allowFullScreen
-                />
+                <div className={styles.mapBox}>
+                  <iframe
+                    title="Designers Definition location on Google Maps"
+                    src="https://www.google.com/maps/embed?pb=!1m18!1m12!1m3!1d3939.9!2d7.4765!3d9.0765!2m3!1f0!2f0!3f0!3m2!1i1024!2i768!4f13.1!3m3!1m2!1s0x0%3A0x0!2z70+Aminu+Kano+Crescent+Wuse+Abuja!5e0!3m2!1sen!2sng!4v1700000000000"
+                    width="100%"
+                    height="260"
+                    style={{
+                      border: 0,
+                      borderRadius: "16px",
+                      display: "block",
+                    }}
+                    loading="lazy"
+                    referrerPolicy="no-referrer-when-downgrade"
+                    allowFullScreen
+                  />
+
+                  <a
+                    href={MAP_LINK}
+                    target="_blank"
+                    rel="noopener noreferrer"
+                    className={styles.mapOverlay}
+                    aria-label="Open Designers Definition in Google Maps"
+                  >
+                    <FaDirections aria-hidden="true" />
+                    <span>Open in Maps</span>
+                  </a>
+                </div>
               </motion.div>
             </TiltCard>
           </motion.div>
@@ -239,7 +270,6 @@ export default function VisitUs() {
           {/* ── CTA CARD ── */}
           <motion.div variants={cardVariants}>
             <TiltCard className={styles.ctaCard}>
-              {/* Live 24/7 beacon */}
               <div className={styles.liveBeacon}>
                 <span className={styles.beaconDot} />
                 <span className={styles.beaconRing} />

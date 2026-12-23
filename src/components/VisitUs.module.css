@@ -487,3 +487,66 @@
     animation: none !important;
   }
 }
+/* ── Clickable address ── */
+.addressLink {
+  display: inline-flex;
+  align-items: center;
+  gap: 8px;
+  font-size: 1rem;
+  color: #2a2a2a;
+  font-weight: 600;
+  line-height: 1.5;
+  transition: color 0.2s ease;
+  word-break: break-word;
+}
+
+.addressLink:hover {
+  color: var(--dd-gold);
+}
+
+.externalIcon {
+  font-size: 0.7rem;
+  opacity: 0.7;
+  flex-shrink: 0;
+  transition: transform 0.2s ease;
+}
+
+.addressLink:hover .externalIcon {
+  transform: translate(2px, -2px);
+}
+
+/* ── Map with overlay ── */
+.mapBox {
+  position: relative;
+  border-radius: 16px;
+  overflow: hidden;
+  line-height: 0;
+}
+
+.mapOverlay {
+  position: absolute;
+  bottom: 12px;
+  right: 12px;
+  display: inline-flex;
+  align-items: center;
+  gap: 8px;
+  background: #0a0a0a;
+  color: #ffffff;
+  padding: 10px 16px;
+  border-radius: 40px;
+  font-size: 0.85rem;
+  font-weight: 700;
+  box-shadow: 0 8px 20px rgba(0, 0, 0, 0.35);
+  transition:
+    transform 0.2s ease,
+    background 0.2s ease,
+    box-shadow 0.2s ease;
+  z-index: 2;
+}
+
+.mapOverlay:hover {
+  background: var(--dd-gold);
+  color: #0a0a0a;
+  transform: translateY(-2px);
+  box-shadow: 0 12px 26px rgba(198, 161, 91, 0.5);
+}
