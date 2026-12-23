@@ -1,4 +1,7 @@
 // Central place for all contact / social links
+export const HOURS_DISPLAY = "Open 24 Hours · 7 Days a Week";
+export const HOURS_SHORT = "24/7";
+
 export const WHATSAPP_NUMBER = "2348121306987";
 
 export const WA_PREFILL = encodeURIComponent(

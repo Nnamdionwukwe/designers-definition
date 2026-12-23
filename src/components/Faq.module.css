@@ -1,0 +1,82 @@
+.section {
+  padding: 96px 0;
+  background: #fff;
+}
+.inner {
+  max-width: 900px;
+  margin: 0 auto;
+  padding: 0 24px;
+}
+.heading {
+  text-align: center;
+  margin-bottom: 48px;
+}
+.eyebrow {
+  display: inline-block;
+  font-size: 0.78rem;
+  text-transform: uppercase;
+  letter-spacing: 0.18em;
+  color: var(--dd-gold);
+  font-weight: 700;
+  margin-bottom: 16px;
+}
+.heading h2 {
+  font-size: clamp(1.9rem, 4vw, 2.6rem);
+  color: var(--dd-black);
+}
+.heading h2 em {
+  font-style: italic;
+  color: var(--dd-gold);
+  font-weight: 500;
+}
+.list {
+  display: flex;
+  flex-direction: column;
+  gap: 12px;
+}
+.item {
+  background: var(--dd-off-white);
+  border-radius: 14px;
+  padding: 20px 24px;
+  border: 1px solid rgba(10, 10, 10, 0.06);
+  transition: border-color 0.2s ease;
+}
+.item[open] {
+  border-color: rgba(198, 161, 91, 0.5);
+  background: #fff;
+}
+.q {
+  font-weight: 600;
+  font-size: 1rem;
+  cursor: pointer;
+  list-style: none;
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  gap: 16px;
+  color: var(--dd-black);
+}
+.q::after {
+  content: "+";
+  font-size: 1.4rem;
+  color: var(--dd-gold);
+  font-weight: 400;
+  transition: transform 0.2s ease;
+}
+.item[open] .q::after {
+  content: "–";
+}
+.q::-webkit-details-marker {
+  display: none;
+}
+.a {
+  padding-top: 12px;
+  color: var(--dd-grey);
+  line-height: 1.6;
+  font-size: 0.95rem;
+}
+@media (max-width: 640px) {
+  .section {
+    padding: 64px 0;
+  }
+}

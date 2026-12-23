@@ -7,6 +7,7 @@ import Testimonials from "./components/Testimonials";
 import VisitUs from "./components/VisitUs";
 import Footer from "./components/Footer";
 import StickyCTA from "./components/StickyCTA.jsx";
+import Faq from "./components/Faq.jsx";
 
 export default function App() {
   return (
@@ -18,6 +19,7 @@ export default function App() {
         <Categories />
         <WhyUs />
         <Testimonials />
+        <Faq />
         <VisitUs />
       </main>
       <Footer />

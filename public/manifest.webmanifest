@@ -1,0 +1,19 @@
+{
+  "name": "Designers Definition — Luxury Male Boutique",
+  "short_name": "Designers Def.",
+  "description": "Abuja's premier luxury male boutique. Shoes, clothes, bags, accessories — all sizes. Order on WhatsApp.",
+  "start_url": "/",
+  "display": "standalone",
+  "background_color": "#0A0A0A",
+  "theme_color": "#0A0A0A",
+  "orientation": "portrait",
+  "lang": "en-NG",
+  "icons": [
+    {
+      "src": "/logo.png",
+      "sizes": "512x512",
+      "type": "image/png",
+      "purpose": "any maskable"
+    }
+  ]
+}

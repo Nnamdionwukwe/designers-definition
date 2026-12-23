@@ -7,11 +7,32 @@ import {
   ADDRESS,
   MAP_LINK,
   SOCIALS,
+  HOURS_DISPLAY,
 } from "../constants";
 
 export default function Footer() {
   return (
-    <footer className={styles.footer}>
+    <footer
+      className={styles.footer}
+      itemScope
+      itemType="https://schema.org/ClothingStore"
+    >
+      <meta itemProp="name" content="Designers Definition" />
+      <meta itemProp="url" content="https://designersdefinition.vercel.app/" />
+      <meta itemProp="telephone" content="+2348121306987" />
+      <meta itemProp="priceRange" content="₦₦" />
+      <div
+        itemProp="address"
+        itemScope
+        itemType="https://schema.org/PostalAddress"
+      >
+        <meta itemProp="streetAddress" content="70 Aminu Kano Crescent" />
+        <meta itemProp="addressLocality" content="Wuse" />
+        <meta itemProp="addressRegion" content="Federal Capital Territory" />
+        <meta itemProp="postalCode" content="900288" />
+        <meta itemProp="addressCountry" content="NG" />
+      </div>
+
       <div className={styles.inner}>
         <div className={styles.top}>
           {/* Brand */}
@@ -24,7 +45,8 @@ export default function Footer() {
             </div>
             <p className={styles.brandDesc}>
               Abuja's premier luxury male boutique. Every category, every size,
-              every type — curated for the modern gentleman.
+              every type — curated for the modern gentleman.{" "}
+              <strong>Open 24 hours, 7 days a week.</strong>
             </p>
             <div className={styles.socials}>
               <a
@@ -135,9 +157,7 @@ export default function Footer() {
             <h4>Visit Us</h4>
             <address className={styles.address}>{ADDRESS}</address>
             <p className={styles.hours}>
-              Mon – Sat: 9am – 8pm
-              <br />
-              Sunday: Closed
+              <strong>{HOURS_DISPLAY}</strong>
             </p>
           </div>
         </div>
@@ -147,7 +167,9 @@ export default function Footer() {
             © {new Date().getFullYear()} Designers Definition. All rights
             reserved.
           </p>
-          <p className={styles.builtWith}>Luxury Menswear · Abuja, Nigeria</p>
+          <p className={styles.builtWith}>
+            Luxury Menswear · Open 24/7 · Abuja, Nigeria
+          </p>
         </div>
       </div>
     </footer>
