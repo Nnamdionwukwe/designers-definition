@@ -126,7 +126,10 @@ export default function VisitUs() {
           <p>
             Walk in, feel the quality, get styled by our team — or order from
             anywhere in Nigeria.{" "}
-            <strong>We are open 24 hours, 7 days a week.</strong>
+            <strong>
+              We are open 24 hours, 7 days a week, Beside Beer Ban, Wuse 2,
+              Abuja.
+            </strong>
           </p>
         </motion.div>
 

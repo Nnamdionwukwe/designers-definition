@@ -147,7 +147,9 @@ export default function Footer() {
             >
               Abuja's premier luxury male boutique. Every category, every size,
               every type — curated for the modern gentleman.{" "}
-              <strong>Open 24 hours, 7 days a week.</strong>
+              <strong>
+                Open 24 hours, 7 days a week, Beside Beer Ban, Wuse 2, Abuja.
+              </strong>
             </motion.p>
 
             <motion.div

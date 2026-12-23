@@ -105,7 +105,7 @@ export default function Hero() {
             animate="show"
             custom={0}
           >
-            Abuja · Wuse · Luxury Menswear
+            Abuja · Beside Beer Ban, Wuse 2 · Luxury Menswear
           </motion.span>
 
           <motion.h1
@@ -129,7 +129,8 @@ export default function Hero() {
             trousers, hoodies, shorts, socks, glasses, bags, belts, caps, polos,
             boxers, singlets, and original gold & silver necklaces —{" "}
             <strong>everything a modern man needs</strong>, in every size and
-            type. Curated in the heart of Abuja.
+            type. Curated in the heart of Abuja. Located at Wuse 2, beside Beer
+            Ban
           </motion.p>
 
           <motion.div
