@@ -1,3 +1,5 @@
+import { motion } from "framer-motion";
+import { FaStar } from "react-icons/fa";
 import styles from "./Testimonials.module.css";
 
 const testimonials = [
@@ -21,23 +23,103 @@ const testimonials = [
   },
 ];
 
+const headingVariants = {
+  hidden: { opacity: 0, y: 40 },
+  show: {
+    opacity: 1,
+    y: 0,
+    transition: { duration: 0.7, ease: [0.22, 1, 0.36, 1] },
+  },
+};
+
+const gridVariants = {
+  hidden: {},
+  show: {
+    transition: { staggerChildren: 0.12, delayChildren: 0.15 },
+  },
+};
+
+const cardVariants = {
+  hidden: { opacity: 0, y: 50, scale: 0.94 },
+  show: {
+    opacity: 1,
+    y: 0,
+    scale: 1,
+    transition: { duration: 0.65, ease: [0.22, 1, 0.36, 1] },
+  },
+};
+
+const starVariants = {
+  hidden: { opacity: 0, scale: 0.4, rotate: -45 },
+  show: {
+    opacity: 1,
+    scale: 1,
+    rotate: 0,
+    transition: {
+      type: "spring",
+      stiffness: 300,
+      damping: 15,
+      delay: 0.2,
+    },
+  },
+};
+
 export default function Testimonials() {
   return (
     <section className={styles.section}>
       <div className={styles.inner}>
-        <div className={styles.heading}>
+        <motion.div
+          className={styles.heading}
+          variants={headingVariants}
+          initial="hidden"
+          whileInView="show"
+          viewport={{ once: true, amount: 0.5 }}
+        >
           <span className={styles.eyebrow}>What Our Customers Say</span>
           <h2>
             Trusted by <em>Thousands</em> of Gentlemen.
           </h2>
-        </div>
-        <div className={styles.grid}>
+        </motion.div>
+
+        <motion.div
+          className={styles.grid}
+          variants={gridVariants}
+          initial="hidden"
+          whileInView="show"
+          viewport={{ once: true, amount: 0.15 }}
+        >
           {testimonials.map((t, i) => (
-            <div key={i} className={styles.card}>
-              <div className={styles.stars} aria-label="5 star rating">
-                ★★★★★
-              </div>
+            <motion.div
+              key={i}
+              className={styles.card}
+              variants={cardVariants}
+              whileHover={{
+                y: -6,
+                scale: 1.02,
+                boxShadow: "0 24px 40px -20px rgba(10, 10, 10, 0.28)",
+              }}
+              whileTap={{ scale: 0.98 }}
+              transition={{ type: "spring", stiffness: 300, damping: 20 }}
+            >
+              <motion.div
+                className={styles.stars}
+                aria-label="5 star rating"
+                variants={starVariants}
+              >
+                {[...Array(5)].map((_, idx) => (
+                  <motion.span
+                    key={idx}
+                    whileHover={{ scale: 1.25, rotate: 12 }}
+                    transition={{ type: "spring", stiffness: 400, damping: 12 }}
+                    style={{ display: "inline-flex" }}
+                  >
+                    <FaStar />
+                  </motion.span>
+                ))}
+              </motion.div>
+
               <p className={styles.quote}>“{t.quote}”</p>
+
               <div className={styles.author}>
                 <div className={styles.avatar} aria-hidden="true">
                   {t.name.charAt(0)}
@@ -47,9 +129,9 @@ export default function Testimonials() {
                   <div className={styles.role}>{t.role}</div>
                 </div>
               </div>
-            </div>
+            </motion.div>
           ))}
-        </div>
+        </motion.div>
       </div>
     </section>
   );
