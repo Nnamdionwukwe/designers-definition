@@ -1,6 +1,7 @@
 import { motion } from "framer-motion";
 import styles from "./Header.module.css";
 import { WA_LINK_BASE } from "../constants";
+import { trackWhatsAppConversion } from "../lib/trackConversion";
 
 export default function Header() {
   return (
@@ -38,6 +39,7 @@ export default function Header() {
             target="_blank"
             rel="noopener noreferrer"
             className={styles.navCta}
+            onClick={trackWhatsAppConversion}
             whileHover={{ scale: 1.05, y: -2 }}
             whileTap={{ scale: 0.95 }}
             transition={{ type: "spring", stiffness: 400, damping: 20 }}

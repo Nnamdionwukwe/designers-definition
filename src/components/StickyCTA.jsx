@@ -1,6 +1,7 @@
 import { FaPhoneAlt, FaDirections } from "react-icons/fa";
 import styles from "./StickyCTA.module.css";
 import { WA_LINK_BASE, PHONE_TEL, MAP_LINK } from "../constants";
+import { trackWhatsAppConversion } from "../lib/trackConversion";
 
 export default function StickyCTA() {
   return (
@@ -14,6 +15,7 @@ export default function StickyCTA() {
       <a
         href={WA_LINK_BASE}
         target="_blank"
+        onClick={trackWhatsAppConversion}
         rel="noopener noreferrer"
         className={`${styles.btn} ${styles.wa}`}
       >
@@ -32,7 +34,11 @@ export default function StickyCTA() {
         <span className={styles.label}>WhatsApp Order</span>
       </a>
 
-      <a href={PHONE_TEL} className={`${styles.btn} ${styles.call}`}>
+      <a
+        href={PHONE_TEL}
+        onClick={trackWhatsAppConversion}
+        className={`${styles.btn} ${styles.call}`}
+      >
         <span className={styles.icon} aria-hidden="true">
           <FaPhoneAlt />
         </span>

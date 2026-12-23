@@ -46,6 +46,10 @@ const cardRow = {
 };
 
 import { FaRulerCombined } from "react-icons/fa";
+import {
+  trackCallConversion,
+  trackWhatsAppConversion,
+} from "../lib/trackConversion";
 
 const badges = [
   { icon: <FaStar />, text: "4.9 / 5 · Trusted by 2,000+ gentlemen" },
@@ -145,6 +149,7 @@ export default function Hero() {
               target="_blank"
               rel="noopener noreferrer"
               className={styles.ctaPrimary}
+              onClick={trackWhatsAppConversion}
               whileHover={{ scale: 1.04, y: -3 }}
               whileTap={{ scale: 0.97 }}
               transition={{ type: "spring", stiffness: 400, damping: 20 }}
@@ -156,6 +161,7 @@ export default function Hero() {
             <motion.a
               href={PHONE_TEL}
               className={styles.ctaSecondary}
+              onClick={trackCallConversion}
               whileHover={{ scale: 1.04, y: -3 }}
               whileTap={{ scale: 0.97 }}
               transition={{ type: "spring", stiffness: 400, damping: 20 }}

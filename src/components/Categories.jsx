@@ -1,6 +1,7 @@
 import { motion } from "framer-motion";
 import styles from "./Categories.module.css";
 import { WA_LINK_BASE } from "../constants";
+import { trackWhatsAppConversion } from "../lib/trackConversion";
 
 const categories = [
   { emoji: "👞", name: "Shoes", desc: "Oxfords · Loafers · Sneakers · Boots" },
@@ -129,6 +130,7 @@ export default function Categories() {
           <a
             href={WA_LINK_BASE}
             target="_blank"
+            onClick={trackWhatsAppConversion}
             rel="noopener noreferrer"
             className={styles.cta}
           >

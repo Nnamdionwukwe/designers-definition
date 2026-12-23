@@ -20,6 +20,7 @@ import {
   MAP_LINK,
   HOURS_DISPLAY,
 } from "../constants";
+import { trackWhatsAppConversion } from "../lib/trackConversion";
 
 function TiltCard({ children, className }) {
   const ref = useRef(null);
@@ -293,6 +294,7 @@ export default function VisitUs() {
                 target="_blank"
                 rel="noopener noreferrer"
                 className={styles.ctaPrimary}
+                onClick={trackWhatsAppConversion}
                 whileHover={{ scale: 1.04, y: -3 }}
                 whileTap={{ scale: 0.97 }}
                 transition={{ type: "spring", stiffness: 400, damping: 20 }}
@@ -306,6 +308,7 @@ export default function VisitUs() {
                 href={PHONE_TEL}
                 className={styles.ctaSecondary}
                 whileHover={{ scale: 1.04, y: -3 }}
+                onClick={trackWhatsAppConversion}
                 whileTap={{ scale: 0.97 }}
                 transition={{ type: "spring", stiffness: 400, damping: 20 }}
               >
