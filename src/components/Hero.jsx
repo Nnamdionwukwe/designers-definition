@@ -1,89 +1,219 @@
+import { motion } from "framer-motion";
+import {
+  FaWhatsapp,
+  FaPhoneAlt,
+  FaStar,
+  FaTruck,
+  FaClock,
+  FaGem,
+  FaShoePrints,
+} from "react-icons/fa";
+import { GiClothes, GiBriefcase, GiSunglasses } from "react-icons/gi";
 import styles from "./Hero.module.css";
 import { WA_LINK_BASE, PHONE_TEL, PHONE_DISPLAY } from "../constants";
+
+// ---- Shared animation variants ----
+const fadeUp = {
+  hidden: { opacity: 0, y: 40 },
+  show: (i = 0) => ({
+    opacity: 1,
+    y: 0,
+    transition: { duration: 0.7, delay: i * 0.12, ease: [0.22, 1, 0.36, 1] },
+  }),
+};
+
+const scaleIn = {
+  hidden: { opacity: 0, scale: 0.9 },
+  show: {
+    opacity: 1,
+    scale: 1,
+    transition: { duration: 0.8, ease: [0.22, 1, 0.36, 1] },
+  },
+};
+
+const cardRow = {
+  hidden: { opacity: 0, x: 30 },
+  show: (i = 0) => ({
+    opacity: 1,
+    x: 0,
+    transition: {
+      duration: 0.6,
+      delay: 0.3 + i * 0.12,
+      ease: [0.22, 1, 0.36, 1],
+    },
+  }),
+};
+
+const badges = [
+  { icon: <FaStar />, text: "4.9 / 5 · Trusted by 2,000+ gentlemen", delay: 0 },
+  { icon: <FaTruck />, text: "Nationwide Delivery", delay: 1 },
+  { icon: <FaClock />, text: "Open 24/7 · Call or WhatsApp anytime", delay: 2 },
+  { icon: <FaGem />, text: "100% Authentic Luxury", delay: 3 },
+];
+
+const cardItems = [
+  {
+    icon: <FaShoePrints />,
+    title: "Italian Leather Shoes",
+    desc: "Oxfords · Loafers · Boots",
+  },
+  {
+    icon: <GiClothes />,
+    title: "Tailored Shirts & Polos",
+    desc: "Sizes S – 5XL available",
+  },
+  {
+    icon: <GiBriefcase />,
+    title: "Designer Bags & Belts",
+    desc: "Authentic luxury brands",
+  },
+  {
+    icon: <GiSunglasses />,
+    title: "Eyewear & Caps",
+    desc: "Statement pieces for every look",
+  },
+];
 
 export default function Hero() {
   return (
     <section id="top" className={styles.hero}>
-      <div className={styles.bgGlow} aria-hidden="true" />
+      <motion.div
+        className={styles.bgGlow}
+        aria-hidden="true"
+        initial={{ opacity: 0, scale: 0.6 }}
+        animate={{ opacity: 1, scale: 1 }}
+        transition={{ duration: 1.6, ease: "easeOut" }}
+      />
+
       <div className={styles.inner}>
+        {/* ── LEFT CONTENT ── */}
         <div className={styles.content}>
-          <span className={styles.tagline}>Abuja · Wuse · Luxury Menswear</span>
-          <h1>
-            Dress Like a <em>Gentleman.</em> <br />
-            Defined by <span>Excellence.</span>
-          </h1>
-          <p>
+          <motion.span
+            className={styles.tagline}
+            variants={fadeUp}
+            initial="hidden"
+            animate="show"
+            custom={0}
+          >
+            Abuja · Wuse · Luxury Menswear
+          </motion.span>
+
+          <motion.h1
+            variants={fadeUp}
+            initial="hidden"
+            animate="show"
+            custom={1}
+          >
+            Dress Like a <em className={styles.accent}>Gentleman.</em>
+            <br />
+            Defined by <span className={styles.accent}>Excellence.</span>
+          </motion.h1>
+
+          <motion.p
+            variants={fadeUp}
+            initial="hidden"
+            animate="show"
+            custom={2}
+          >
             Premium shoes, tailored outfits, trousers, bags, glasses, belts,
             caps, polos, boxers, singlets & socks —{" "}
             <strong>everything a modern man needs</strong>, in every size and
             type. Curated in the heart of Abuja.
-          </p>
+          </motion.p>
 
-          <div className={styles.ctaRow}>
-            <a
+          <motion.div
+            className={styles.ctaRow}
+            variants={fadeUp}
+            initial="hidden"
+            animate="show"
+            custom={3}
+          >
+            <motion.a
               href={WA_LINK_BASE}
               target="_blank"
               rel="noopener noreferrer"
               className={styles.ctaPrimary}
+              whileHover={{ scale: 1.04, y: -3 }}
+              whileTap={{ scale: 0.97 }}
+              transition={{ type: "spring", stiffness: 400, damping: 20 }}
             >
-              <span aria-hidden="true">💬</span> Order on WhatsApp
-            </a>
-            <a href={PHONE_TEL} className={styles.ctaSecondary}>
-              <span aria-hidden="true">📞</span> Call {PHONE_DISPLAY}
-            </a>
-          </div>
+              <FaWhatsapp className={styles.waIcon} aria-hidden="true" />
+              Order on WhatsApp
+            </motion.a>
+
+            <motion.a
+              href={PHONE_TEL}
+              className={styles.ctaSecondary}
+              whileHover={{ scale: 1.04, y: -3 }}
+              whileTap={{ scale: 0.97 }}
+              transition={{ type: "spring", stiffness: 400, damping: 20 }}
+            >
+              <FaPhoneAlt aria-hidden="true" />
+              Call {PHONE_DISPLAY}
+            </motion.a>
+          </motion.div>
 
           <div className={styles.badges}>
-            <div>
-              <span aria-hidden="true">⭐</span> 4.9 / 5 · Trusted by 2,000+
-              gentlemen
-            </div>
-            <div>
-              <span aria-hidden="true">🚚</span> Nationwide Delivery
-            </div>
-            <div>
-              <span aria-hidden="true">🕒</span> Open 24/7 · Call or WhatsApp
-              anytime
-            </div>
-
-            <div>
-              <span aria-hidden="true">💎</span> 100% Authentic Luxury
-            </div>
+            {badges.map((b, i) => (
+              <motion.div
+                key={i}
+                variants={fadeUp}
+                initial="hidden"
+                animate="show"
+                custom={4 + b.delay * 0.4}
+              >
+                <span className={styles.badgeIcon} aria-hidden="true">
+                  {b.icon}
+                </span>
+                {b.text}
+              </motion.div>
+            ))}
           </div>
         </div>
 
-        <div className={styles.visual} aria-hidden="true">
-          <div className={styles.card}>
-            <div className={styles.cardRow}>
-              <div className={styles.cardIcon}>👞</div>
-              <div>
-                <h4>Italian Leather Shoes</h4>
-                <p>Oxfords · Loafers · Boots</p>
-              </div>
-            </div>
-            <div className={styles.cardRow}>
-              <div className={styles.cardIcon}>👔</div>
-              <div>
-                <h4>Tailored Shirts & Polos</h4>
-                <p>Sizes S – 5XL available</p>
-              </div>
-            </div>
-            <div className={styles.cardRow}>
-              <div className={styles.cardIcon}>👜</div>
-              <div>
-                <h4>Designer Bags & Belts</h4>
-                <p>Authentic luxury brands</p>
-              </div>
-            </div>
-            <div className={styles.cardRow}>
-              <div className={styles.cardIcon}>🕶️</div>
-              <div>
-                <h4>Eyewear & Caps</h4>
-                <p>Statement pieces for every look</p>
-              </div>
-            </div>
-          </div>
-        </div>
+        {/* ── RIGHT VISUAL CARD ── */}
+        <motion.div
+          className={styles.visual}
+          aria-hidden="true"
+          variants={scaleIn}
+          initial="hidden"
+          animate="show"
+        >
+          <motion.div
+            className={styles.card}
+            animate={{
+              y: [0, -10, 0],
+            }}
+            transition={{
+              duration: 6,
+              repeat: Infinity,
+              ease: "easeInOut",
+            }}
+          >
+            {cardItems.map((item, i) => (
+              <motion.div
+                key={i}
+                className={styles.cardRow}
+                variants={cardRow}
+                initial="hidden"
+                animate="show"
+                custom={i}
+              >
+                <motion.div
+                  className={styles.cardIcon}
+                  whileHover={{ scale: 1.15, rotate: 8 }}
+                  transition={{ type: "spring", stiffness: 300, damping: 15 }}
+                >
+                  {item.icon}
+                </motion.div>
+                <div>
+                  <h4>{item.title}</h4>
+                  <p>{item.desc}</p>
+                </div>
+              </motion.div>
+            ))}
+          </motion.div>
+        </motion.div>
       </div>
     </section>
   );

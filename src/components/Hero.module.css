@@ -1,7 +1,7 @@
 .hero {
   position: relative;
   background: linear-gradient(135deg, #0a0a0a 0%, #1a1a1a 60%, #141414 100%);
-  color: #fff;
+  color: #ffffff;
   padding: 80px 0 100px;
   overflow: hidden;
 }
@@ -44,38 +44,74 @@
   border-radius: 40px;
   margin-bottom: 26px;
   font-weight: 600;
+  border: 1px solid rgba(198, 161, 91, 0.25);
 }
 
+/* FIX: explicit white color so "Dress Like a" & "Defined by" are visible */
 .hero h1 {
+  color: #ffffff;
   font-size: clamp(2.4rem, 5.4vw, 4.2rem);
   font-weight: 700;
-  line-height: 1.05;
+  line-height: 1.1;
   margin-bottom: 24px;
+  letter-spacing: -0.02em;
+  word-wrap: break-word;
+  overflow-wrap: break-word;
 }
 
-.hero h1 em {
+/* ── Unified gold accent — "Gentleman." and "Excellence." ── */
+.accent {
+  color: rgb(242, 215, 60);
+  font-weight: 700;
+  text-shadow: 0 0 30px rgba(198, 161, 91, 0.35);
+}
+
+/* "Gentleman." is italic with an animated underline flourish */
+em.accent {
   font-style: italic;
-  color: var(--dd-gold-light);
   font-weight: 500;
+  position: relative;
+  display: inline-block;
 }
 
-.hero h1 span {
-  color: var(--dd-gold);
+em.accent::after {
+  content: "";
+  position: absolute;
+  left: 0;
+  right: 0;
+  bottom: -6px;
+  height: 2px;
+  background: linear-gradient(90deg, rgb(242, 215, 60), transparent);
+  border-radius: 2px;
+  transform-origin: left;
+  animation: drawLine 1.1s 0.6s cubic-bezier(0.22, 1, 0.36, 1) both;
+}
+
+@keyframes drawLine {
+  from {
+    transform: scaleX(0);
+    opacity: 0;
+  }
+  to {
+    transform: scaleX(1);
+    opacity: 1;
+  }
 }
 
 .hero p {
   font-size: 1.12rem;
-  color: var(--dd-text-light);
+  color: rgba(255, 255, 255, 0.75);
   max-width: 560px;
   margin-bottom: 36px;
   line-height: 1.6;
 }
 
 .hero p strong {
-  color: #fff;
+  color: #ffffff;
   font-weight: 600;
 }
 
+/* ── CTA row ── */
 .ctaRow {
   display: flex;
   flex-wrap: wrap;
@@ -93,27 +129,34 @@
   font-weight: 700;
   font-size: 1rem;
   letter-spacing: 0.01em;
+  cursor: pointer;
   transition:
     transform 0.2s ease,
     box-shadow 0.2s ease,
-    background 0.2s ease;
+    background 0.2s ease,
+    border-color 0.2s ease,
+    color 0.2s ease;
 }
 
 .ctaPrimary {
   background: var(--dd-wa);
-  color: #0a0a0a;
+  color: #ffffff;
   box-shadow: 0 10px 26px rgba(37, 211, 102, 0.35);
 }
 
 .ctaPrimary:hover {
   background: var(--dd-wa-dark);
-  transform: translateY(-2px);
-  box-shadow: 0 14px 32px rgba(37, 211, 102, 0.45);
+  box-shadow: 0 14px 32px rgba(37, 211, 102, 0.5);
+}
+
+.ctaPrimary .waIcon {
+  font-size: 1.35rem;
+  line-height: 1;
 }
 
 .ctaSecondary {
   background: transparent;
-  color: #fff;
+  color: #ffffff;
   border: 1.5px solid rgba(255, 255, 255, 0.25);
 }
 
@@ -123,21 +166,31 @@
   background: rgba(198, 161, 91, 0.06);
 }
 
+/* ── Badges ── */
 .badges {
   display: flex;
   flex-wrap: wrap;
-  gap: 22px;
+  gap: 14px 22px;
   font-size: 0.9rem;
-  color: rgba(255, 255, 255, 0.6);
+  color: rgba(255, 255, 255, 0.7);
 }
 
-.badges div {
+.badges > div {
   display: inline-flex;
   align-items: center;
   gap: 8px;
 }
 
-/* ---- visual card ---- */
+.badgeIcon {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  color: var(--dd-gold);
+  font-size: 0.95rem;
+  flex-shrink: 0;
+}
+
+/* ── Visual card ── */
 .visual {
   display: flex;
   justify-content: center;
@@ -182,13 +235,15 @@
   place-items: center;
   background: rgba(198, 161, 91, 0.12);
   border-radius: 50%;
-  font-size: 1.4rem;
+  color: var(--dd-gold-light);
+  font-size: 1.35rem;
+  cursor: default;
 }
 
 .cardRow h4 {
   font-size: 1.05rem;
   font-weight: 500;
-  color: #fff;
+  color: #ffffff;
   margin-bottom: 3px;
   font-family: "Inter", sans-serif;
 }
@@ -199,6 +254,7 @@
   margin: 0;
 }
 
+/* ── Responsive ── */
 @media (max-width: 980px) {
   .inner {
     grid-template-columns: 1fr;
@@ -216,7 +272,23 @@
   }
 }
 
+@media (max-width: 640px) {
+  .inner {
+    padding: 0 18px;
+  }
+  .hero h1 {
+    font-size: 2.1rem;
+  }
+}
+
 @media (max-width: 520px) {
+  /* FIX: stop horizontal overflow */
+  .hero {
+    padding: 48px 0 110px;
+  }
+  .content {
+    min-width: 0;
+  }
   .ctaRow {
     flex-direction: column;
     align-items: stretch;
@@ -225,11 +297,36 @@
   .ctaSecondary {
     justify-content: center;
     width: 100%;
-    padding: 16px 20px;
-    font-size: 0.95rem;
+    padding: 15px 18px;
+    font-size: 0.92rem;
   }
   .badges {
-    gap: 14px;
-    font-size: 0.82rem;
+    gap: 10px 14px;
+    font-size: 0.8rem;
+  }
+  .card {
+    padding: 20px;
+  }
+  .cardIcon {
+    width: 44px;
+    height: 44px;
+    font-size: 1.15rem;
+  }
+  .cardRow h4 {
+    font-size: 0.95rem;
+  }
+  .cardRow p {
+    font-size: 0.8rem;
+  }
+}
+
+/* Respect users who prefer reduced motion */
+@media (prefers-reduced-motion: reduce) {
+  .bgGlow,
+  em.accent::after {
+    animation: none !important;
+  }
+  .card {
+    transform: none !important;
   }
 }
