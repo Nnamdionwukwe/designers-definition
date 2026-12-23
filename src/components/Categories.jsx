@@ -147,7 +147,7 @@ export default function Categories() {
             Browse Prices on WhatsApp
           </a>
           <p className={styles.note}>
-            We reply within minutes 24 business hours.
+            We reply within minutes, 24/7 business hours.
           </p>
         </div>
       </div>
